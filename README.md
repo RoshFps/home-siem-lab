@@ -46,4 +46,4 @@ Then follow the pfSense and laptop steps in `docs/`. `scripts/vm-install/` keeps
 
 Nothing secret lives in the repo: `.env`, certificates, rendered user hashes and pfSense XML are git-ignored.
 
-Status: the compose files, scripts (shellcheck) and CI validate; a full run on the lab VMs is still to be done (Jira SIEM 5.2 and 5.3).
+Status: the compose files, scripts (shellcheck) and CI validate; a full run on the lab VMs is still to be done.
