@@ -8,7 +8,7 @@ param(
   [Parameter(Mandatory = $true)][string]$EnrollPassword,
   [string]$Manager = '10.0.1.10',
   [string]$LabGateway = '10.0.3.1',
-  [string]$WazuhVersion = ''   # e.g. 4.12.0; empty = latest release. Must not be newer than wazuh01.
+  [string]$WazuhVersion = '4.14.9'   # matches WAZUH_VERSION on wazuh01; empty = latest release. Must not be newer than wazuh01.
 )
 $ErrorActionPreference = 'Stop'
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
