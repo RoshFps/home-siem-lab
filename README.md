@@ -21,6 +21,18 @@ scripts/bootstrap-web01.sh '<enroll pw>' # on web01: Docker, Nginx + agent
 scripts/smoke-test.sh                    # on wazuh01: dashboard and agents check
 ```
 
+### Check your settings first
+
+`check-config.sh` finds the mistakes that are easy to make by hand: weak, repeated or empty passwords, an `.env` other users can read or that ended up in git, ports open on every interface, and Wazuh versions that don't match. It changes nothing, needs no Docker and never prints a password. Both bootstrap scripts run it for you.
+
+```bash
+bash scripts/check-config.sh          # or: check-config.sh wazuh, check-config.sh web01
+```
+
+![check-config.sh finding a weak password, a repeated password, a readable .env file and a version mismatch](docs/check-config.svg)
+
+The example uses made-up settings with mistakes added on purpose.
+
 Manual equivalent:
 
 ```bash
@@ -39,7 +51,7 @@ Then follow the pfSense and laptop steps in `docs/`. `scripts/vm-install/` keeps
 
 * `wazuh/`: single-node Wazuh compose (from wazuh/wazuh-docker v4.14.9, GPLv2), resource limits, syslog input, enrollment password.
 * `web01/`: Nginx and an agent sidecar that tails Nginx logs.
-* `scripts/`: `bootstrap-*.sh`, `preflight.sh`, `smoke-test.sh`, `up-wazuh.sh`, `render-users.sh`, and `vm-install/` (VM scripts).
+* `scripts/`: `bootstrap-*.sh`, `check-config.sh`, `preflight.sh`, `smoke-test.sh`, `up-wazuh.sh`, `render-users.sh`, and `vm-install/` (VM scripts).
 * `docs/SCALING.md`: RAM budget and how the lab grows.
 * `pfsense/`, `results/`: sanitized pfSense config and attack-test results (added later).
 * `.github/workflows/ci.yml`: shellcheck, yamllint, `docker compose config`, agent image build, secret scan.
