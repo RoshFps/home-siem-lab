@@ -46,7 +46,8 @@ Set-ExecutionPolicy -Scope Process Bypass
 On wazuh01 run `scripts/smoke-test.sh`: expect `wazuh.manager`, `web01` and the laptop all `active`. In the dashboard, check Agents, then Discover for pfSense syslog events.
 
 ## If something fails
-* `scripts/preflight.sh wazuh|web01` prints what is wrong (RAM, ports, IP, connectivity).
+* `bash scripts/preflight.sh wazuh|web01` prints what is wrong (RAM, ports, IP, connectivity).
+* `bash scripts/check-config.sh` prints what is wrong in the settings (passwords, file permissions, versions, open ports).
 * `docker compose logs -f` in `wazuh/` or `web01/`.
 * Indexer restarts in a loop: check `vm.max_map_count` (`sysctl vm.max_map_count` must be 262144 or more) and the VM has 6 GB.
 * Agent not enrolling: same enrollment password on both sides, and pfSense allows 1514/1515 from the DMZ and Endpoints.
