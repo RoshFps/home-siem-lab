@@ -30,7 +30,8 @@ if [[ ! -f wazuh/.env ]]; then
   echo "Created wazuh/.env with random passwords."
 fi
 
-scripts/preflight.sh wazuh
+bash scripts/check-config.sh wazuh
+bash scripts/preflight.sh wazuh
 scripts/up-wazuh.sh
 set -a; . wazuh/.env; set +a
 cat <<MSG
