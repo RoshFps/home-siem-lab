@@ -12,13 +12,16 @@ if ! command -v docker >/dev/null; then
   sudo usermod -aG docker "$USER"
 fi
 if ! docker info >/dev/null 2>&1; then
-  exec sg docker -c "$0 '$enroll'"
+  exec sg docker -c "$(printf '%q ' "$0" "$enroll")"
 fi
 
 cp -n web01/.env.example web01/.env
-sed -i "s|^ENROLL_PASSWORD=.*|ENROLL_PASSWORD=$enroll|" web01/.env
+# Escape the characters sed treats specially, so any password is stored unchanged.
+escaped=$(printf '%s' "$enroll" | sed 's/[&|\\]/\\&/g')
+sed -i "s|^ENROLL_PASSWORD=.*|ENROLL_PASSWORD=$escaped|" web01/.env
 chmod 600 web01/.env
 
-scripts/preflight.sh web01
+bash scripts/check-config.sh web01
+bash scripts/preflight.sh web01
 cd web01 && docker compose up -d --build
 echo "web01 is up. Generate a few hits: curl -s http://10.0.2.20/ >/dev/null; then check the agent in the dashboard."
